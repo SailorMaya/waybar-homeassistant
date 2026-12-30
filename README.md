@@ -88,7 +88,7 @@ To check a script outside Waybar, run `~/.config/waybar/homeassistant/ha-sensors
 - **Styling:** the menu's colors are set in the `CSS` string in `ha-light.py`. Its style provider uses priority `USER + 10`, because some GTK themes (HyDE/wallbash) otherwise override its button colors.
 - **Updating:** run `./install.sh` again. It replaces the scripts but keeps your module files, URL and token.
 - **Signal:** the sensor module uses signal 11. If another module already uses 11, change `signal` and the `pkill -RTMIN+N` to a free number.
-
+- **Claude Usage:** I made these modules myself but had Claude improve them. The install script is made by Claude.
 ## License
 
 [MIT](LICENSE). This covers everything in the repo, including the notification icon `assets/lamp.svg`. Home Assistant is a trademark of the Open Home Foundation; this project isn't affiliated with or endorsed by it.
