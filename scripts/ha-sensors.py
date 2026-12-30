@@ -90,12 +90,12 @@ if v.get("power") is None and v.get("temp") is None:
 
 text = f"󰚥 {num(v['power'])} W  󰔏 {num(v['temp'], '{:.1f}')}°C"
 tooltip = (
-    f"<b>{html.escape(POWER_LABEL)}</b>\n"
+    f"<b>{html.escape(POWER_LABEL, quote=False)}</b>\n"
     f"Power:   {num(v['power'])} W\n"
     f"Current: {num(v['current'], '{:.2f}')} A\n"
     f"Voltage: {num(v['voltage'])} V\n"
     f"Total:   {num(v['energy'], '{:.1f}')} kWh\n\n"
-    f"<b>{html.escape(ROOM_LABEL)}</b>\n"
+    f"<b>{html.escape(ROOM_LABEL, quote=False)}</b>\n"
     f"Temp:     {num(v['temp'], '{:.1f}')} °C\n"
     f"Humidity: {num(v['hum'])} %\n"
     f"Sensor battery: {num(v['batt'])} %\n\n"
