@@ -89,9 +89,6 @@ To check a script outside Waybar, run `~/.config/waybar/homeassistant/ha-sensors
 - **Updating:** run `./install.sh` again. It replaces the scripts but keeps your module files, URL and token.
 - **Signal:** the sensor module uses signal 11. If another module already uses 11, change `signal` and the `pkill -RTMIN+N` to a free number.
 - **Claude Usage:** I made these modules myself but had Claude improve them. The install script is made by Claude.
-## Credits
-
-Made by [SailorMaya](https://github.com/SailorMaya) together with [Claude](https://claude.com/claude-code) (Anthropic), which wrote much of the code.
 
 ## License
 
