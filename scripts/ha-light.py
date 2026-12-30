@@ -64,16 +64,48 @@ def ha(method, path, body=None):
         return json.loads(raw) if raw else None
 
 
+def notify(text):
+    subprocess.run(["dunstify", "-i", ICON, "HomeAssistant", text], check=False)
+
+
 def toggle(entity, name=None):
-    ha("POST", "/api/services/light/toggle", {"entity_id": entity})
-    st = ha("GET", f"/api/states/{entity}")
-    label = name or st["attributes"].get("friendly_name", entity)
-    subprocess.run(["dunstify", "-i", ICON, "HomeAssistant",
-                    f"{label} turned {'on' if st['state'] == 'on' else 'off'}"], check=False)
+    try:
+        before = ha("GET", f"/api/states/{entity}")
+        ha("POST", "/api/services/light/toggle", {"entity_id": entity})
+    except Exception as e:
+        notify(f"Can't reach Home Assistant: {e}")
+        return
+    label = name or before["attributes"].get("friendly_name", entity)
+    # Lamps (Zigbee especially) often report their new state only after the
+    # service call returns, so the state is predicted from the old one.
+    if before["state"] in ("on", "off"):
+        notify(f"{label} turned {'off' if before['state'] == 'on' else 'on'}")
+    else:
+        notify(f"{label} toggled")
 
 
 # ------------------------------------------------------------------ menu
-LAYER_SHELL_LIB = "/usr/lib/libgtk4-layer-shell.so"
+def _find_layer_shell():
+    import ctypes.util
+    for path in ("/usr/lib/libgtk4-layer-shell.so", "/usr/lib64/libgtk4-layer-shell.so",
+                 "/usr/lib/x86_64-linux-gnu/libgtk4-layer-shell.so",
+                 "/usr/lib/aarch64-linux-gnu/libgtk4-layer-shell.so"):
+        if os.path.exists(path):
+            return path
+    name = ctypes.util.find_library("gtk4-layer-shell")
+    return name or ""
+
+
+LAYER_SHELL_LIB = _find_layer_shell()
+
+
+def _is_our_menu(pid):
+    """True if pid is a running ha-light.py menu (not a reused pid)."""
+    try:
+        cmd = open(f"/proc/{pid}/cmdline", "rb").read().split(b"\0")
+    except OSError:
+        return False
+    return any(a.endswith(b"ha-light.py") for a in cmd) and b"menu" in cmd
 
 
 def run_menu(entity):
@@ -81,14 +113,15 @@ def run_menu(entity):
     try:
         pid, open_entity = open(PIDFILE).read().split()
         pid = int(pid)
-        os.kill(pid, 0)
+        if not _is_our_menu(pid):
+            raise ValueError("stale pidfile")
         os.kill(pid, signal.SIGTERM)
         if open_entity == entity:
             return
         time.sleep(0.2)
     except (OSError, ValueError):
         pass
-    if LAYER_SHELL_LIB not in os.environ.get("LD_PRELOAD", "") and os.path.exists(LAYER_SHELL_LIB):
+    if LAYER_SHELL_LIB and LAYER_SHELL_LIB not in os.environ.get("LD_PRELOAD", ""):
         os.environ["LD_PRELOAD"] = (LAYER_SHELL_LIB + " " + os.environ.get("LD_PRELOAD", "")).strip()
         os.execv(sys.executable, [sys.executable] + sys.argv)
 
@@ -242,7 +275,7 @@ def run_menu(entity):
             s.set_value(value)
 
             def changed(scale):
-                val = int(round(scale.get_value() / step) * step)
+                val = int(min(hi, max(lo, round(scale.get_value() / step) * step)))
                 v.set_text(fmt(val))
                 if label in self.timers:
                     GLib.source_remove(self.timers[label][0])
@@ -280,6 +313,8 @@ def run_menu(entity):
                 return
             for m in mons:
                 w, h = m["width"] / m["scale"], m["height"] / m["scale"]
+                if m.get("transform", 0) % 2:                # rotated 90/270
+                    w, h = h, w
                 if m["x"] <= cx < m["x"] + w and m["y"] <= cy < m["y"] + h:
                     for gm in Gdk.Display.get_default().get_monitors():
                         if gm.get_connector() == m["name"]:
@@ -310,7 +345,7 @@ def run_menu(entity):
     try:
         st = ha("GET", f"/api/states/{entity}")
     except Exception as e:
-        subprocess.run(["dunstify", "-i", ICON, "HomeAssistant", f"Can't reach Home Assistant: {e}"], check=False)
+        notify(f"Can't reach Home Assistant: {e}")
         return
     open(PIDFILE, "w").write(f"{os.getpid()} {entity}")
     try:
@@ -323,7 +358,13 @@ def run_menu(entity):
                                                       Gtk.STYLE_PROVIDER_PRIORITY_USER + 10)
             Menu(a, st).present()
         app.connect("activate", activate)
-        signal.signal(signal.SIGTERM, lambda *x: GLib.idle_add(app.quit))
+        def on_term(*_):
+            def close_all():
+                for w in app.get_windows():
+                    w.close()                    # sends what's still pending (do_close_request)
+                app.quit()
+            GLib.idle_add(close_all)
+        signal.signal(signal.SIGTERM, on_term)
         app.run([])
         deadline = time.time() + 5
         while time.time() < deadline and not sender.idle():

@@ -18,7 +18,7 @@ The menu shows only what each lamp supports: the second lamp has no color, so it
 
 A Waybar button for each Home Assistant light.
 
-- **Left click** toggles the light and sends a notification ("Room Lamp turned on").
+- **Left click** toggles the light and sends a notification ("Room Lamp turned on"). If Home Assistant can't be reached, the notification says so.
 - **Right click** opens a small dropdown under the cursor. It has:
   - an on/off switch
   - a brightness slider
@@ -34,7 +34,7 @@ ha-light.py menu   <entity_id>
 
 ### Sensor pill: `ha-sensors.py`
 
-Shows a power plug's draw and a room's temperature, for example "⚡ 142 W 🌡 21.4°C" (the real icons come from a Nerd Font; see the screenshot). The tooltip adds current, voltage, total kWh, humidity and the sensor's battery. It updates every 30 s; click it to refresh now. When Home Assistant can't be reached it shows `HA offline` with CSS class `offline`.
+Shows a power plug's draw and a room's temperature, for example "⚡ 142 W 🌡 21.4°C" (the real icons come from a Nerd Font; see the screenshot). The tooltip adds current, voltage, total kWh, humidity and the sensor's battery. It updates every 30 s; click it to refresh now. When Home Assistant can't be reached it shows `HA offline` within a few seconds, and if the token is rejected it shows `HA token?`. Both use CSS class `offline`.
 
 ## Requirements
 
