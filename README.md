@@ -54,7 +54,7 @@ sudo pacman -S python-gobject gtk4 gtk4-layer-shell dunst
 2. Run the installer:
 
    ```sh
-   git clone git@github.com:SailorMaya/waybar-homeassistant.git
+   git clone https://github.com/SailorMaya/waybar-homeassistant.git
    cd waybar-homeassistant
    ./install.sh
    ```
