@@ -32,7 +32,7 @@ ha-light.py menu   <entity_id>
 
 ### Sensor pill: `ha-sensors.py`
 
-Shows a power plug's draw and a room's temperature, for example `󰚥 142 W  󰔏 21.4°C`. The tooltip adds current, voltage, total kWh, humidity and the sensor's battery. It updates every 30 s; click it to refresh now. When Home Assistant can't be reached it shows `HA offline` with CSS class `offline`.
+Shows a power plug's draw and a room's temperature, for example "⚡ 142 W 🌡 21.4°C" (the real icons come from a Nerd Font; see the screenshot). The tooltip adds current, voltage, total kWh, humidity and the sensor's battery. It updates every 30 s; click it to refresh now. When Home Assistant can't be reached it shows `HA offline` with CSS class `offline`.
 
 ## Requirements
 
