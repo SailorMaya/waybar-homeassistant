@@ -5,7 +5,8 @@ cd "$(dirname "$0")"
 DEST="${XDG_CONFIG_HOME:-$HOME/.config}/waybar/homeassistant"
 mkdir -p "$DEST/assets" "$DEST/modules"
 install -m 755 scripts/ha-light.py scripts/ha-sensors.py "$DEST/"
-install -m 644 assets/home-assistant-icon-white.png "$DEST/assets/"
+install -m 644 assets/lamp.svg "$DEST/assets/"
+rm -f "$DEST/assets/home-assistant-icon-white.png"
 for f in modules/*.jsonc; do
     [ -e "$DEST/$f" ] || install -m 644 "$f" "$DEST/$f"   # never overwrite your edited modules
 done

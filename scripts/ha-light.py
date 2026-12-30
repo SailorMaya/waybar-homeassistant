@@ -23,7 +23,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.realpath(__file__))
 TOKEN_FILE = os.path.join(HERE, ".ha-token")
 URL_FILE = os.path.join(HERE, ".ha-url")
-ICON = os.path.join(HERE, "assets", "home-assistant-icon-white.png")
+ICON = os.path.join(HERE, "assets", "lamp.svg")
 
 
 def _ha_url():

@@ -2,6 +2,14 @@
 
 Home Assistant modules for [Waybar](https://github.com/Alexays/Waybar) on Hyprland.
 
+## Screenshots
+
+| Lamp buttons | Menu: lamp with color | Menu: white-only lamp | Sensor pill tooltip |
+|---|---|---|---|
+| ![Lamp buttons in Waybar](screenshots/buttons.png) | ![Right-click menu with brightness, white and color controls](screenshots/menu-color-lamp.png) | ![Right-click menu with brightness and white controls](screenshots/menu-white-lamp.png) | ![Sensor pill with tooltip showing power and room temperature](screenshots/sensors-tooltip.png) |
+
+The menu shows only what each lamp supports: the second lamp has no color, so it has no color row.
+
 ## What's in it
 
 ### Lamp buttons: `ha-light.py`
@@ -83,4 +91,4 @@ To check a script outside Waybar, run `~/.config/waybar/homeassistant/ha-sensors
 
 ## License
 
-[MIT](LICENSE). The Home Assistant logo in `assets/` is a trademark of the Open Home Foundation / Nabu Casa and is not covered by this license.
+[MIT](LICENSE). This covers everything in the repo, including the notification icon `assets/lamp.svg`. Home Assistant is a trademark of the Open Home Foundation; this project isn't affiliated with or endorsed by it.
