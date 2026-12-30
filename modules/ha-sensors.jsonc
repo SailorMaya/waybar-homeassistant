@@ -1,0 +1,10 @@
+{
+    "custom/ha-sensors": {
+        "exec": "$HOME/.config/waybar/homeassistant/ha-sensors.py",
+        "return-type": "json",
+        "interval": 30,
+        "signal": 11,
+        "tooltip": true,
+        "on-click": "pkill -RTMIN+11 waybar"
+    }
+}

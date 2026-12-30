@@ -1,0 +1,3 @@
+/* Optional: add to your waybar style.css */
+#custom-ha-sensors.offline { opacity: 0.5; }
+#custom-ha-lamp { padding: 0 6px; }

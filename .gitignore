@@ -1,0 +1,5 @@
+.ha-token
+.ha-url
+*.token
+__pycache__/
+*.bak*

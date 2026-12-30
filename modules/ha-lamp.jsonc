@@ -1,0 +1,9 @@
+// One block per lamp. Copy it, change the name and entity_id.
+{
+    "custom/ha-lamp": {
+        "format": "💡",
+        "tooltip-format": "💡 Room light\nClick: toggle · Right-click: color &amp; brightness",
+        "on-click": "$HOME/.config/waybar/homeassistant/ha-light.py toggle light.my_lamp",
+        "on-click-right": "$HOME/.config/waybar/homeassistant/ha-light.py menu light.my_lamp"
+    }
+}
