@@ -1,5 +1,7 @@
 # waybar-homeassistant
 
+<img src="assets/banner.png" alt="waybar-homeassistant">
+
 Home Assistant modules for [Waybar](https://github.com/Alexays/Waybar) on Hyprland.
 
 ## Screenshots
